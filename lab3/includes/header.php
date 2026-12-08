@@ -40,30 +40,27 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-2">
             <div class="container">
-                <a class="navbar-brand fw-semibold fs-6" href="index.php">Navbar scroll</a>
+                <a class="navbar-brand fw-semibold fs-6" href="index.php">Lab 3 - LTW1</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navDemo">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navDemo">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0 small">
                         <li class="nav-item">
-                            <a class="nav-link active" href="index.php">Home</a>
+                            <a class="nav-link" href="index.php">Trang chủ</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Liên kết 1</a>
+                            <a class="nav-link" href="index2.php">Danh sách SV</a>
                         </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                                Liên kết 2
-                            </a>
-                            <ul class="dropdown-menu dropdown-menu-dark">
-                                <li><a class="dropdown-item" href="#">Mục con 1</a></li>
-                                <li><a class="dropdown-item" href="#">Mục con 2</a></li>
-                            </ul>
+                        <li class="nav-item">
+                            <a class="nav-link" href="form-get.php">Form GET</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="student-search.php">Tìm kiếm SV</a>
                         </li>
                     </ul>
-                    <form class="d-flex" role="search" onsubmit="return false;">
-                        <input class="form-control form-control-sm me-2" type="search" placeholder="Nhập...">
+                    <form class="d-flex" role="search" action="student-search.php" method="get">
+                        <input class="form-control form-control-sm me-2" type="search" name="fullname" placeholder="Tên sinh viên...">
                         <button class="btn btn-outline-success btn-sm" type="submit">Tìm</button>
                     </form>
                 </div>

@@ -26,7 +26,6 @@ if (!isset($_POST["id"]) || !is_numeric($_POST["id"]) || (int)$_POST["id"] <= 0)
         }
     }
 }
-
 require_once __DIR__ . "/includes/header.php";
 ?>
 

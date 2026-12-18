@@ -26,3 +26,32 @@
 ## 6. Mục đích của Export và Import cơ sở dữ liệu
 - Export: Xuất cơ sở dữ liệu (thường ra file `.sql`) để sao lưu (backup), chia sẻ hoặc chuyển dữ liệu sang môi trường khác.
 - Import: Nhập dữ liệu từ file `.sql` vào cơ sở dữ liệu để khôi phục (restore) hoặc khởi tạo nhanh cấu trúc bảng và dữ liệu mẫu.
+
+## Nhận xét PDO khi kết nối và truy vấn MySQL và SQLite
+
+### Giống nhau
+- Đều sử dụng chung giao diện lập trình hướng đối tượng của PDO (`new PDO(...)`, `setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION)`, `$conn->query(...)`, `$stmt->fetchAll(PDO::FETCH_ASSOC)`).
+- Đều bắt ngoại lệ bằng `PDOException` và giải phóng tài nguyên / đóng kết nối bằng cách gán `$stmt = null; $conn = null;` trong khối `finally`.
+
+### Khác nhau
+- DSN và tham số kết nối:
+  - MySQL: Dùng DSN `mysql:host=...;port=...;dbname=...;charset=utf8mb4` cùng `username` và `password`.
+  - SQLite: Dùng DSN `sqlite:<duong_dan_file_sqlite>`, không cần `host`, `port`, `username`, `password`.
+- Mô hình lưu trữ & vận hành:
+  - MySQL: Hệ quản trị CSDL máy chủ (Client-Server), cần khởi động dịch vụ MySQL/MariaDB.
+  - SQLite: CSDL nhúng lưu trực tiếp trong một file (`.sqlite` / `.db`), không cần chạy server CSDL riêng.
+
+  ## So sánh sử dụng PDO với MySQL và SQLite
+
+### Giống nhau
+- Đều dùng chung giao diện của `PDO` (`new PDO(...)`, `setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION)`).
+- Cách thực thi truy vấn và đọc dữ liệu giống nhau: `$conn->query($sql)` và `$stmt->fetchAll(PDO::FETCH_ASSOC)`.
+- Bắt lỗi bằng `PDOException` trong khối `try - catch` và giải phóng tài nguyên bằng cách gán `$stmt = null; $conn = null;` trong khối `finally`.
+
+### Khác nhau
+-Chuỗi DSN & thông tin kết nối:
+  - MySQL:Cần `host`, `port`, `dbname`, `charset` cùng `username` và `password` (`mysql:host=...;port=...;dbname=...;charset=utf8mb4`).
+  - SQLite: Chỉ cần đường dẫn tới file cơ sở dữ liệu (`sqlite:__DIR__ . "/data/student_db.sqlite"`), không cần host, port hay tài khoản.
+- Mô hình lưu trữ & vận hành:
+  - MySQL: Hệ quản trị CSDL dạng server riêng biệt (cần bật dịch vụ MySQL như trên XAMPP).
+  - SQLite: Lưu toàn bộ CSDL trong một file `.sqlite` duy nhất, không cần chạy server CSDL riêng.

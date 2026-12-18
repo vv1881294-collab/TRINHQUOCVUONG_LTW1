@@ -60,6 +60,7 @@ class StudentDAO
         return $student;
     }
 
+   
     public function insert(Student $student)
     {
         $sql = "INSERT INTO students(studentcode, fullname, phone, gender)
@@ -75,6 +76,7 @@ class StudentDAO
         return $stmt->execute();
     }
 
+  
     public function update(Student $student)
     {
         $sql = "UPDATE students
